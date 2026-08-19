@@ -1,0 +1,20 @@
+{
+    "name": "FPSRoguelike.Modules.Weapon",
+    "rootNamespace": "FPSRougeLike.Modules.Weapon",
+    "references": [
+        "FPSRoguelike.Core",
+        "FPSRoguelike.Framework"
+    ],
+    "includePlatforms": [
+        "Editor",
+        "WindowsStandalone64"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

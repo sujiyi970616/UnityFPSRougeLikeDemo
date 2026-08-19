@@ -1,0 +1,90 @@
+schema: spec-driven
+
+context: |
+  ## 项目概述
+  FPS Roguelike 是一个第一人称射击 + Roguelike 玩法的 Unity 原型项目。
+  使用 Unity 2022.3+，C# 9.0，Input System，无第三方依赖。
+
+  ## 技术栈
+  - Unity 2022.3 LTS
+  - C# 9.0 (.NET Standard 2.1)
+  - Unity Input System
+  - Unity Addressables（按需加载美术资产）
+  - 纯代码生成视觉（无外部 3D 模型/贴图）
+
+  ## 架构原则
+  - 四层架构：Core → Framework → Modules → Application（单向依赖，不可反向引用）
+  - 10 个 Assembly Definition (.asmdef) 实现编译隔离
+  - ServiceLocator 模式（非 DI 容器），支持 Singleton/Transient 生命周期
+  - EventBus（struct-based，零 GC）用于跨模块事件通信
+  - MVP 模式用于 UI（IView 接口 + Presenter）
+  - 策略模式用于敌人 AI（IEnemyBrain）
+  - IAssetProvider 抽象所有视觉资源（代码生成 + Addressables 双通道）
+
+  ## 目录结构
+  ```
+  Assets/
+  ├── _Project/
+  │   ├── Core/            # 基础设施（ServiceLocator, EventBus, InputService）
+  │   ├── Framework/       # 通用框架（AssetPipeline, Save, ObjectPool）
+  │   ├── Application/     # 应用入口与编排（Bootstrap, GameStateMachine, WorldBuilder, UIBuilder）
+  │   ├── Modules/
+  │   │   ├── Character/   # 角色（CharacterBase, ModifiableStat）
+  │   │   ├── Weapon/      # 武器（WeaponBase, 各类武器）
+  │   │   ├── Enemy/       # 敌人（EnemyBase, AI 策略）
+  │   │   ├── Level/       # 关卡（MapManager, RoomTemplates）
+  │   │   ├── Roguelike/   # Roguelike（RunManager, SkillPool, SkillEffects）
+  │   │   ├── Combat/      # 战斗（CombatSystem, DamageSystem）
+  │   │   └── UI/          # 界面（HUD, SkillSelect, Presenters）
+  │   └── Editor/          # 编辑器工具（验证器）
+  └── Art/                 # 真实美术资产（Characters, Weapons, UI, Audio, Effects, Materials）
+  ```
+
+  ## 命名约定
+  - 命名空间: `FPSRougeLike.<Layer>[.<Module>]`（如 FPSRougeLike.Modules.Enemy.AI）
+  - 接口: `I` 前缀（如 IAssetProvider, IEnemyBrain）
+  - Presenter: `Presenter` 后缀
+  - 枚举: 单数命名（如 EnemyState, GameState）
+  - 方法: PascalCase，私有字段: _camelCase，公共属性: PascalCase
+  - bool 变量: `is`/`has`/`can`/`should` 前缀
+
+rules:
+  proposal:
+    # ── 架构规则（约束能力声明与影响范围）──
+    - "跨模块通信只能通过 EventBus 或模块公开接口，禁止 FindObjectOfType"
+    - "Core 层禁止引用 Framework/Modules/Application 中的任何类型"
+    - "Framework 层禁止引用 Modules/Application 中的任何类型"
+    - "Modules 层禁止引用 Application 层中的任何类型"
+    - "Application 层可以引用所有层（仅用于编排/启动）"
+
+  specs:
+    # ── 行为契约（spec 描述可观察行为）──
+    - "所有视觉/音频资源获取必须通过 IAssetProvider 接口"
+    - "新技能效果必须实现 ISkillEffect 接口"
+    - "新敌人 AI 策略必须实现 IEnemyBrain 接口"
+    - "每个状态实现 IGameState 接口（Enter/Exit/Update）"
+    - "每个面板/界面遵循 MVP 模式：IView 接口 + Presenter"
+    - "View 只负责显示，Presenter 只负责业务逻辑"
+
+  design:
+    # ── 实现约定（design 描述实现细节）──
+    - "MonoBehaviour 不通过构造函数获取依赖，统一在 Awake/Start 中调用 ServiceLocator"
+    - "IAssetProvider 的实现选择由 Bootstrap 的 _useAddressables 字段控制"
+    - "CodeGenAssetProvider 是回退默认值，任何 AssetProvider 找不到资源时都应回退到它"
+    - "所有全局服务在 Bootstrap.RegisterCoreServices/RegisterFrameworkServices 中注册"
+    - "注册时使用 ServiceLocator.Register<T>(instance) 单例模式"
+    - "需要工厂创建时使用 ServiceLocator.Register<T>(factory, Lifetime.Transient)"
+    - "游戏流程状态切换统一通过 GameStateMachine.SetState()"
+    - "状态切换在 GameStateMachine.Update() 中调用 _currentState?.Update()"
+    - "ISkillEffect.Apply() 返回 List<ModifierHandle> 用于后续 Remove"
+    - "禁止直接修改 WeaponDefinition ScriptableObject 字段"
+    - "通过 EnemyBrainFactory.Create() 创建对应 Brain 实例"
+    - "EnemyBase 通过 _brain?.Update(context) 委托决策"
+    - "代码生成 UI 通过 UIBuilder 工具类创建"
+
+  tasks:
+    # ── 实施与验证（tasks 检查清单）──
+    - "新增美术资产必须放入 Assets/Art/ 对应子目录"
+    - "在 Application.isEditor 模式下调用 ServiceLocator.Validate() 检查注册完整性"
+    - "修改 .asmdef 后运行 Tools → FPS Roguelike → Validate Project 检查"
+    - "定期运行 Tools → FPS Roguelike → Check Circular Dependencies 检查循环依赖"

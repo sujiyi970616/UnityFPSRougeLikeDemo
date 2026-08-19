@@ -1,0 +1,29 @@
+namespace FPSRougeLike.Core
+{
+    /// <summary>
+    /// 输入路由管理器 —— UI 打开时自动阻断游戏层输入。
+    /// </summary>
+    public static class InputManager
+    {
+        /// <summary>是否有全屏 UI 打开（主菜单/暂停/技能选择/GameOver）。</summary>
+        public static bool IsGameInputBlocked { get; private set; }
+
+        /// <summary>注册全屏 UI。调用方负责在关闭时调用 Unregister。</summary>
+        public static void RegisterUI()
+        {
+            IsGameInputBlocked = true;
+        }
+
+        /// <summary>注销全屏 UI。</summary>
+        public static void UnregisterUI()
+        {
+            IsGameInputBlocked = false;
+        }
+
+        /// <summary>强制解锁（确保不会卡在阻断状态）。</summary>
+        public static void ForceUnblock()
+        {
+            IsGameInputBlocked = false;
+        }
+    }
+}

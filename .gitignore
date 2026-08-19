@@ -1,0 +1,37 @@
+# Unity - Build artifacts
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Unity - IDE
+.idea/
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.unityproj
+*.booproj
+*.pidb
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity - Asset meta (keep .meta files)
+# *.meta  ← KEEP these for Unity
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Claude
+.claude/
+
+# OpenSpec (keep openspec/ tracked)

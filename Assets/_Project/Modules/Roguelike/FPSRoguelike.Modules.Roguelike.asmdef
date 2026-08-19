@@ -1,0 +1,21 @@
+{
+    "name": "FPSRoguelike.Modules.Roguelike",
+    "rootNamespace": "FPSRougeLike.Modules.Roguelike",
+    "references": [
+        "FPSRoguelike.Core",
+        "FPSRoguelike.Framework",
+        "FPSRoguelike.Legacy"
+    ],
+    "includePlatforms": [
+        "Editor",
+        "WindowsStandalone64"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

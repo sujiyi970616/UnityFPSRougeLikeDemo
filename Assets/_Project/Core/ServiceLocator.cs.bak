@@ -1,0 +1,79 @@
+using System;
+using System.Collections.Generic;
+
+namespace FPSRougeLike.Core
+{
+    /// <summary>
+    /// 全局服务定位器 —— 提供类型安全的服务注册和获取。
+    /// 替代 Inspector 拖拽和 Singleton Find，所有服务都在 GameBootstrap 中注册。
+    /// </summary>
+    public static class ServiceLocator
+    {
+        private static readonly Dictionary<Type, object> _services = new();
+
+        /// <summary>注册一个服务实例（以接口为 key）。</summary>
+        public static void Register<T>(T service) where T : class
+        {
+            var type = typeof(T);
+            if (_services.ContainsKey(type))
+            {
+                DebugWarning($"Service {type.Name} already registered, overwriting.");
+            }
+            _services[type] = service;
+        }
+
+        /// <summary>注册一个服务实例（以指定接口类型为 key）。</summary>
+        public static void Register<TInterface, TImpl>(TImpl service) where TImpl : class, TInterface
+        {
+            var type = typeof(TInterface);
+            _services[type] = service;
+        }
+
+        /// <summary>获取服务，若未注册则抛出异常。</summary>
+        public static T Get<T>() where T : class
+        {
+            var type = typeof(T);
+            if (_services.TryGetValue(type, out var service))
+                return service as T;
+
+            throw new InvalidOperationException(
+                $"Service of type {type.Name} is not registered. " +
+                $"Ensure it is registered in GameBootstrap.OnBeforeSceneLoad().");
+        }
+
+        /// <summary>尝试获取服务，若未注册返回 false。</summary>
+        public static bool TryGet<T>(out T service) where T : class
+        {
+            var type = typeof(T);
+            if (_services.TryGetValue(type, out var obj))
+            {
+                service = obj as T;
+                return service != null;
+            }
+            service = null;
+            return false;
+        }
+
+        /// <summary>移除服务。</summary>
+        public static void Unregister<T>() where T : class
+        {
+            _services.Remove(typeof(T));
+        }
+
+        /// <summary>清理所有服务（退出时调用）。</summary>
+        public static void Dispose()
+        {
+            foreach (var service in _services.Values)
+            {
+                if (service is IDisposable disposable)
+                    disposable.Dispose();
+            }
+            _services.Clear();
+        }
+
+        private static void DebugWarning(string message)
+        {
+            UnityEngine.Debug.LogWarning($"[ServiceLocator] {message}");
+        }
+    }
+}

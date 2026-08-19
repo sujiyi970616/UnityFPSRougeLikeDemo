@@ -1,0 +1,29 @@
+{
+    "name": "FPSRoguelike.Application",
+    "rootNamespace": "FPSRougeLike.Application",
+    "references": [
+        "FPSRoguelike.Core",
+        "FPSRoguelike.Framework",
+        "FPSRoguelike.Legacy",
+        "FPSRoguelike.Modules.Character",
+        "FPSRoguelike.Modules.Weapon",
+        "FPSRoguelike.Modules.Enemy",
+        "FPSRoguelike.Modules.Level",
+        "FPSRoguelike.Modules.Roguelike",
+        "FPSRoguelike.Modules.Combat",
+        "FPSRoguelike.Modules.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor",
+        "WindowsStandalone64"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

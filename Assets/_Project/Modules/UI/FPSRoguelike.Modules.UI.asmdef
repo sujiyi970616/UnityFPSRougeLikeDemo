@@ -1,0 +1,21 @@
+{
+    "name": "FPSRoguelike.Modules.UI",
+    "rootNamespace": "FPSRougeLike.Modules.UI",
+    "references": [
+        "FPSRoguelike.Core",
+        "FPSRoguelike.Framework",
+        "FPSRoguelike.Legacy"
+    ],
+    "includePlatforms": [
+        "Editor",
+        "WindowsStandalone64"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

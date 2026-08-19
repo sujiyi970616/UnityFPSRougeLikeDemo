@@ -1,0 +1,11 @@
+{
+    "name": "FPSRoguelike.Editor",
+    "rootNamespace": "FPSRougeLike.Editor",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false
+}

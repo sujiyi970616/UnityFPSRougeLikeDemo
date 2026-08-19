@@ -1,0 +1,19 @@
+{
+    "name": "FPSRoguelike.Framework",
+    "rootNamespace": "FPSRougeLike.Framework",
+    "references": [
+        "FPSRoguelike.Core"
+    ],
+    "includePlatforms": [
+        "Editor",
+        "WindowsStandalone64"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
